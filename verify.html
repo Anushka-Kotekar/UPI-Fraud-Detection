@@ -1,0 +1,91 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<form class="mx-auto" style="margin-top: 25vh; width: 80vw;" method="post">
+    <h2>UPI FRAUD DETECTION</h2>
+    <div class="row mt-4">
+        <div class="col">
+            <div class="form-floating mb-3">
+                <input type="text" name="upi_id" id="upi_id" required placeholder="upi_id"
+                    class="form-control">
+                <label for="upi_id">UPI Id Details</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" name="txn_type" id="txn_type" required placeholder="txn_type"
+                    class="form-control">
+                <label for="txn_type">Transaction Type</label>
+            </div>
+
+
+            <div class="form-floating mb-3">
+                <input type="text" name="txn_amount" id="txn_amount" required placeholder="Transaction Amount (Rs.)"
+                    class="form-control">
+                <label for="txn_amount">Transaction Amount (Rs.)</label>
+            </div>
+
+
+            <div class="form-floating mb-3">
+                <input type="text" name="txn_Obalance" id="txn_Obalance" required placeholder="Old Balance Amount (Rs.)"
+                    class="form-control">
+                <label for="txn_Obalance">Old Balance Amount (Rs.)</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" name="New_Balance_orig" id="New_Balance_orig" required placeholder="New_Balance_Original"
+                    class="form-control">
+                <label for="New_Balance_orig">New Balance orig</label>
+            </div>
+
+
+            <div class="form-floating mb-3">
+                <select name="upi_state" id="upi_state" required aria-label="Select State" class="form-select">
+                    <option></option>
+                    <option value="1">Karnataka</option>
+                    <option value="2">Tamil Nadu</option>
+                    <option value="3">Kerala</option>
+                </select>
+                <label for="upi_state">Select State</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input type="text" name="upi_pincode" id="upi_pincode" required placeholder="Pin Code"
+                    class="form-control">
+                <label for="upi_pincode">Pin Code</label>
+            </div>
+        </div>
+
+
+        <div class="col">
+            <div class="form-floating mb-3">
+                <input type="text" name="txn_date" id="txn_date" required placeholder="Date & Time of Transaction"
+                    class="form-control">
+                <label for="txn_date">Date & Time of Transaction</label>
+            </div>
+
+
+            <div class="form-floating mb-3">
+                <input type="text" name="txn_seller_name" id="txn_seller_name" required placeholder="Seller Name"
+                    class="form-control">
+                <label for="txn_seller_name">Seller Name</label>
+            </div>
+
+            <div class="form-floating mb-3">
+                <select name="txn_seller_category" id="txn_seller_category" required
+                    aria-label="Select Merchant Category" class="form-select">
+                    <option></option>
+                    <option value="1">Entertainment</option>
+                    <option value="2">Shopping - Online</option>
+                    <option value="3">Shopping - Point of Sale</option>
+                </select>
+                <label for="txn_seller_category">Select Merchant Category</label>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-success">Verify Transaction</button>
+    </div>
+</form>
+{% endblock %}
